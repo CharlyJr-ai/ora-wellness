@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 const schema = z.object({
   name: z.string().min(2),
   firstName: z.string().optional(),
@@ -22,6 +20,7 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const data = schema.parse(body)
+    const resend = new Resend(process.env.RESEND_API_KEY)
 
     const from = process.env.RESEND_FROM_EMAIL ?? 'ORA Wellness <bookings@ora-wellness.cm>'
     const to = process.env.RESEND_TO_EMAIL ?? 'team@ora-wellness.cm'
