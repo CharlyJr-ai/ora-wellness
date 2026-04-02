@@ -1,0 +1,31 @@
+export default {
+  name: 'membership',
+  title: 'Abonnement',
+  type: 'document',
+  fields: [
+    { name: 'name', title: 'Nom', type: 'string' },
+    { name: 'nameEn', title: 'Name (EN)', type: 'string' },
+    { name: 'slug', title: 'Slug', type: 'slug', options: { source: 'name' } },
+    {
+      name: 'tier',
+      title: 'Niveau',
+      type: 'string',
+      options: { list: ['essential', 'premium', 'elite'] },
+    },
+    { name: 'price', title: 'Prix mensuel (FCFA)', type: 'number' },
+    { name: 'priceAnnual', title: 'Prix annuel (FCFA)', type: 'number' },
+    {
+      name: 'billingPeriod',
+      title: 'Période de facturation',
+      type: 'string',
+      options: { list: ['monthly', 'quarterly', 'annual'] },
+      initialValue: 'monthly',
+    },
+    { name: 'features', title: 'Avantages inclus', type: 'array', of: [{ type: 'string' }] },
+    { name: 'notIncluded', title: 'Non inclus', type: 'array', of: [{ type: 'string' }] },
+    { name: 'highlighted', title: 'Recommandé ?', type: 'boolean', initialValue: false },
+    { name: 'color', title: 'Couleur accent (hex)', type: 'string' },
+    { name: 'cta', title: 'Texte bouton CTA', type: 'string' },
+    { name: 'order', title: "Ordre d'affichage", type: 'number' },
+  ],
+}

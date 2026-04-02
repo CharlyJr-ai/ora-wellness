@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-jost: 'Jost', system-ui, sans-serif;
+
+  /* ORA Brand Colors */
+  --ora-black: #0A0A0A;
+  --ora-dark: #141414;
+  --ora-charcoal: #1E1E1E;
+  --ora-green: #2D5A27;
+  --ora-green-l: #3D7A35;
+  --ora-green-pale: #E8F0E6;
+  --ora-gold: #C4A355;
+  --ora-gold-l: #D4B870;
+  --ora-champ: #F0E4C4;
+  --ora-white: #FFFFFF;
+  --ora-off: #F8F6F2;
+  --ora-muted: #8A8A8A;
+  --ora-sand: #D4C9B8;
+}
+
+/* ==================== BASE STYLES ==================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--ora-black);
+  color: var(--ora-white);
+  font-family: var(--font-jost);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+h4 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+
+p {
+  font-family: var(--font-jost);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* ==================== SCROLLBAR ==================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ora-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ora-gold);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ora-gold-l);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ora-gold) var(--ora-dark);
+}
+
+/* ==================== SELECTION ==================== */
+
+::selection {
+  background: var(--ora-gold);
+  color: var(--ora-black);
+}
+
+::-moz-selection {
+  background: var(--ora-gold);
+  color: var(--ora-black);
+}
+
+/* ==================== FOCUS STYLES ==================== */
+
+:focus-visible {
+  outline: 2px solid var(--ora-gold);
+  outline-offset: 3px;
+}
+
+/* ==================== IMAGES ==================== */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==================== FORM ELEMENTS ==================== */
+
+input,
+textarea,
+select {
+  font-family: var(--font-jost);
+  background: transparent;
+  border: 1px solid rgba(196, 163, 85, 0.3);
+  color: var(--ora-white);
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--ora-gold);
+  box-shadow: 0 0 0 3px rgba(196, 163, 85, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ora-muted);
+}
+
+select option {
+  background: var(--ora-dark);
+  color: var(--ora-white);
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+
+.font-cormorant { font-family: var(--font-cormorant); }
+.font-jost { font-family: var(--font-jost); }
+
+.text-gold { color: var(--ora-gold); }
+.text-gold-l { color: var(--ora-gold-l); }
+.text-muted { color: var(--ora-muted); }
+.text-sand { color: var(--ora-sand); }
+
+.bg-ora-black { background-color: var(--ora-black); }
+.bg-ora-dark { background-color: var(--ora-dark); }
+.bg-ora-charcoal { background-color: var(--ora-charcoal); }
+
+.section-padding {
+  padding-top: clamp(4rem, 8vw, 8rem);
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.container-site {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: clamp(1rem, 5vw, 4rem);
+  padding-right: clamp(1rem, 5vw, 4rem);
+}
+
+/* ==================== GOLD DIVIDER ==================== */
+
+.gold-divider {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--ora-gold), transparent);
+  margin: 1.5rem auto;
+}
+
+.gold-divider-left {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, var(--ora-gold), transparent);
+  margin: 1.5rem 0;
+}
+
+/* ==================== CARD BASE ==================== */
+
+.card-luxury {
+  background: var(--ora-charcoal);
+  border: 1px solid rgba(196, 163, 85, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card-luxury:hover {
+  border-color: rgba(196, 163, 85, 0.4);
+  transform: translateY(-4px);
+}
+
+/* ==================== OVERLAY GRADIENT ==================== */
+
+.overlay-dark {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(10, 10, 10, 0.5) 50%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+}
+
+.overlay-hero {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 10, 0.85) 0%,
+    rgba(10, 10, 10, 0.6) 50%,
+    rgba(10, 10, 10, 0.4) 100%
+  );
+}
+
+/* ==================== ANIMATE ON SCROLL ==================== */
+
+.aos-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.aos-fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== EMBLA CAROUSEL ==================== */
+
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* ==================== PAGE TRANSITIONS ==================== */
+
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* ==================== LUXURY BUTTON HOVER ==================== */
+
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-luxury:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* ==================== SECTION BACKGROUNDS ==================== */
+
+.section-dark {
+  background-color: var(--ora-dark);
+}
+
+.section-charcoal {
+  background-color: var(--ora-charcoal);
+}
+
+.section-black {
+  background-color: var(--ora-black);
+}
+
+/* ==================== RESPONSIVE GRID ==================== */
+
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ==================== LOADING SHIMMER ==================== */
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--ora-charcoal) 25%,
+    rgba(196, 163, 85, 0.1) 50%,
+    var(--ora-charcoal) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* ==================== FORM ERROR STATES ==================== */
+
+.input-error {
+  border-color: #E53E3E !important;
+}
+
+.error-message {
+  color: #FC8181;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  font-family: var(--font-jost);
+}
+
+/* ==================== PRINT ==================== */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+}
